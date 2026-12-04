@@ -1,0 +1,6 @@
+package util
+
+const (
+	ErrInvalidFormat   = "invalid format. Supported formats are 'png' and 'unicode'"
+	FailedToGenerateQr = "failed to generate QR code"
+)

@@ -16,3 +16,11 @@ func GenerateQrPng(link string) ([]byte, error) {
 	}
 	return png, nil
 }
+
+func GenerateQrUnicode(link string) (*qr.Code, error) {
+	qr, err := qr.Encode(link)
+	if err != nil {
+		return nil, err
+	}
+	return qr, nil
+}

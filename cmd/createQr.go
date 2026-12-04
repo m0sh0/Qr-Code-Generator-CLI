@@ -6,11 +6,13 @@ import (
 	"os"
 
 	"Qr-Code-Generator-CLI/generator"
+	"Qr-Code-Generator-CLI/util"
 
 	"github.com/spf13/cobra"
 )
 
 var force bool
+var format string
 var qrLinkCommand = &cobra.Command{
 	Use:   "qr-link [link]",
 	Short: "Generate QR code for a given link",
@@ -21,9 +23,22 @@ var qrLinkCommand = &cobra.Command{
 
 func generateQr(cmd *cobra.Command, args []string) error {
 	link := args[0]
+	if format != "" && format != "png" && format != "unicode" {
+		return fmt.Errorf(util.ErrInvalidFormat)
+	}
+
+	if format == "unicode" {
+		unicode, err := generator.GenerateQrUnicode(link)
+		if err != nil {
+			return fmt.Errorf(util.FailedToGenerateQr+": %w", err)
+		}
+		fmt.Println(unicode)
+		return nil
+	}
+
 	png, err := generator.GenerateQrPng(link)
 	if err != nil {
-		return fmt.Errorf("failed to generate QR code: %w", err)
+		return fmt.Errorf(util.FailedToGenerateQr+": %w", err)
 	}
 
 	err = saveQrToFile(png, "qr.png")
@@ -62,6 +77,7 @@ func saveQrToFile(png []byte, filename string) error {
 }
 
 func init() {
+	qrLinkCommand.Flags().StringVar(&format, "format", "png", "Format of the output file")
 	qrLinkCommand.Flags().BoolVarP(&force, "force", "f", false, "Overwrite existing file if it exists")
 	rootCmd.AddCommand(qrLinkCommand)
 }
