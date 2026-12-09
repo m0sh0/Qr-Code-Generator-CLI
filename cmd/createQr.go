@@ -3,6 +3,7 @@ package cmd
 import (
 	"errors"
 	"fmt"
+	"net/url"
 	"os"
 
 	"Qr-Code-Generator-CLI/generator"
@@ -30,13 +31,17 @@ qr-link https://example.com --format unicode`,
 }
 
 func generateQr(cmd *cobra.Command, args []string) error {
-	link := args[0]
 	if format != "" && format != "png" && format != "unicode" {
 		return fmt.Errorf(util.ErrInvalidFormat)
 	}
 
+	u, err := url.ParseRequestURI(args[0])
+	if err != nil {
+		return fmt.Errorf(util.ErrInvalidUrl+": %w", err)
+	}
+
 	if format == "unicode" {
-		unicode, err := generator.GenerateQrUnicode(link)
+		unicode, err := generator.GenerateQrUnicode(u.String())
 		if err != nil {
 			return fmt.Errorf(util.FailedToGenerateQr+": %w", err)
 		}
@@ -44,7 +49,7 @@ func generateQr(cmd *cobra.Command, args []string) error {
 		return nil
 	}
 
-	png, err := generator.GenerateQrPng(link)
+	png, err := generator.GenerateQrPng(u.String())
 	if err != nil {
 		return fmt.Errorf(util.FailedToGenerateQr+": %w", err)
 	}

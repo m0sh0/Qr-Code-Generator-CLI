@@ -4,8 +4,8 @@ import (
 	"github.com/piglig/go-qr/v2"
 )
 
-func GenerateQrPng(link string) ([]byte, error) {
-	qr, err := qr.Encode(link)
+func GenerateQrPng(url string) ([]byte, error) {
+	qr, err := qr.Encode(url)
 	if err != nil {
 		return nil, err
 	}
@@ -17,8 +17,8 @@ func GenerateQrPng(link string) ([]byte, error) {
 	return png, nil
 }
 
-func GenerateQrUnicode(link string) (*qr.Code, error) {
-	qr, err := qr.Encode(link)
+func GenerateQrUnicode(url string) (*qr.Code, error) {
+	qr, err := qr.Encode(url)
 	if err != nil {
 		return nil, err
 	}
