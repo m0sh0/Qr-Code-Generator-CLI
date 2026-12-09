@@ -40,6 +40,8 @@ func generateQr(cmd *cobra.Command, args []string) error {
 		return fmt.Errorf(util.ErrInvalidUrl+": %w", err)
 	}
 
+	generator := generator.QrLinkGenerator{Url: u.String()}
+
 	if format == "unicode" {
 		unicode, err := generator.GenerateQrUnicode(u.String())
 		if err != nil {
