@@ -1,10 +1,10 @@
 tidy:
 	go mod tidy
 
-run:
-	go run main.go
-
 version:
 	go run . version
 
-PHONY: tidy run version
+test-cmd:
+	go test ./cmd
+
+PHONY: tidy version test-cmd
