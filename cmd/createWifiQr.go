@@ -8,6 +8,8 @@ import (
 	"github.com/spf13/cobra"
 )
 
+var qrWifiOptions outputOptions
+
 var qrWifiCommand = &cobra.Command{
 	Use:   "qr-wifi [ssid] [password] [auth]",
 	Short: "Generate QR code for a given Wi-Fi network",
@@ -23,7 +25,7 @@ qr-wifi MyNetwork password WPA --format unicode`,
 }
 
 func generateWifiQr(cmd *cobra.Command, args []string) error {
-	if format != "" && format != "png" && format != "unicode" {
+	if qrWifiOptions.format != "" && qrWifiOptions.format != "png" && qrWifiOptions.format != "unicode" {
 		return fmt.Errorf(util.ErrInvalidFormat)
 	}
 
@@ -38,7 +40,7 @@ func generateWifiQr(cmd *cobra.Command, args []string) error {
 		Auth:     auth,
 	}
 
-	if format == "unicode" {
+	if qrWifiOptions.format == "unicode" {
 		unicode, err := generator.GenerateQrUnicode()
 		if err != nil {
 			return fmt.Errorf(util.FailedToGenerateQr+": %w", err)
@@ -52,13 +54,10 @@ func generateWifiQr(cmd *cobra.Command, args []string) error {
 		return fmt.Errorf(util.FailedToGenerateQr+": %w", err)
 	}
 
-	err = saveQrToFile(png, fileName)
-	return err
+	return outputFile(png, qrWifiOptions)
 }
 
 func init() {
-	qrWifiCommand.Flags().StringVarP(&fileName, "file-name", "n", "qr.png", "Output file name for the QR code")
-	qrWifiCommand.Flags().StringVar(&format, "format", "png", "Format of the output file(png or unicode)")
-	qrWifiCommand.Flags().BoolVarP(&force, "force", "f", false, "Overwrite existing file if it exists")
+	qrWifiOptions.addFlags(qrWifiCommand)
 	rootCmd.AddCommand(qrWifiCommand)
 }
