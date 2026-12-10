@@ -27,10 +27,10 @@ qr-link https://example.com --format png --file-name example.png
 ###Create a QR code in Unicode format
 qr-link https://example.com --format unicode`,
 	Args: cobra.ExactArgs(1),
-	RunE: generateQr,
+	RunE: generateLinkQr,
 }
 
-func generateQr(cmd *cobra.Command, args []string) error {
+func generateLinkQr(cmd *cobra.Command, args []string) error {
 	if format != "" && format != "png" && format != "unicode" {
 		return fmt.Errorf(util.ErrInvalidFormat)
 	}
@@ -43,7 +43,7 @@ func generateQr(cmd *cobra.Command, args []string) error {
 	generator := generator.QrLinkGenerator{Url: u.String()}
 
 	if format == "unicode" {
-		unicode, err := generator.GenerateQrUnicode(u.String())
+		unicode, err := generator.GenerateQrUnicode()
 		if err != nil {
 			return fmt.Errorf(util.FailedToGenerateQr+": %w", err)
 		}
@@ -51,12 +51,12 @@ func generateQr(cmd *cobra.Command, args []string) error {
 		return nil
 	}
 
-	png, err := generator.GenerateQrPng(u.String())
+	png, err := generator.GenerateQrPng()
 	if err != nil {
 		return fmt.Errorf(util.FailedToGenerateQr+": %w", err)
 	}
 
-	err = saveQrToFile(png, fmt.Sprintf("%s.png", fileName))
+	err = saveQrToFile(png, fileName)
 	return err
 }
 

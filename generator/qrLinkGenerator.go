@@ -8,8 +8,8 @@ type QrLinkGenerator struct {
 	Url string
 }
 
-func (*QrLinkGenerator) GenerateQrPng(url string) ([]byte, error) {
-	qr, err := qr.Encode(url)
+func (g *QrLinkGenerator) GenerateQrPng() ([]byte, error) {
+	qr, err := qr.Encode(g.Url)
 	if err != nil {
 		return nil, err
 	}
@@ -21,8 +21,8 @@ func (*QrLinkGenerator) GenerateQrPng(url string) ([]byte, error) {
 	return png, nil
 }
 
-func (*QrLinkGenerator) GenerateQrUnicode(url string) (*qr.Code, error) {
-	qr, err := qr.Encode(url)
+func (g *QrLinkGenerator) GenerateQrUnicode() (*qr.Code, error) {
+	qr, err := qr.Encode(g.Url)
 	if err != nil {
 		return nil, err
 	}

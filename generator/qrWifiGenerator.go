@@ -1,0 +1,54 @@
+package generator
+
+import (
+	"Qr-Code-Generator-CLI/util"
+	"fmt"
+	"strings"
+
+	"github.com/piglig/go-qr/v2"
+	"github.com/piglig/go-qr/v2/payload"
+)
+
+type QrWifiGenerator struct {
+	Ssid     string
+	Password string
+	Auth     payload.WiFiAuth
+}
+
+func (g *QrWifiGenerator) GenerateQrPng() ([]byte, error) {
+	payload := payload.WiFi{SSID: g.Ssid, Password: g.Password, Auth: g.Auth}
+
+	qr, err := qr.Encode(payload.String())
+	if err != nil {
+		return nil, err
+	}
+
+	png, err := qr.PNG()
+	if err != nil {
+		return nil, err
+	}
+	return png, nil
+}
+
+func (g *QrWifiGenerator) GenerateQrUnicode() (*qr.Code, error) {
+	payload := payload.WiFi{SSID: g.Ssid, Password: g.Password, Auth: g.Auth}
+
+	qr, err := qr.Encode(payload.String())
+	if err != nil {
+		return nil, err
+	}
+	return qr, nil
+}
+
+func ParseAuth(auth string) (payload.WiFiAuth, error) {
+	switch strings.ToLower(strings.TrimSpace(auth)) {
+	case "wpa":
+		return payload.WPA, nil
+	case "wep":
+		return payload.WEP, nil
+	case "nopass":
+		return payload.NoPass, nil
+	default:
+		return payload.NoPass, fmt.Errorf(util.ErrInvalidAuth)
+	}
+}
