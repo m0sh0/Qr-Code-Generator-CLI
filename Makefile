@@ -7,4 +7,7 @@ version:
 test-cmd:
 	go test ./cmd
 
-PHONY: tidy version test-cmd
+test-util:
+	go test ./util
+
+PHONY: tidy version test-cmd test-util

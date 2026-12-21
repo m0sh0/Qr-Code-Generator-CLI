@@ -16,7 +16,10 @@ type QrWifiGenerator struct {
 	Auth     payload.WiFiAuth
 }
 
-func (g *QrWifiGenerator) GenerateQrPng(foreground color.Color) ([]byte, error) {
+func (g *QrWifiGenerator) GenerateQrPng(
+	foreground color.Color,
+	moduleShape qr.ModuleShape,
+	finderShape qr.FinderShape) ([]byte, error) {
 	payload := payload.WiFi{SSID: g.Ssid, Password: g.Password, Auth: g.Auth}
 
 	code, err := qr.Encode(payload.String())
@@ -24,7 +27,11 @@ func (g *QrWifiGenerator) GenerateQrPng(foreground color.Color) ([]byte, error) 
 		return nil, err
 	}
 
-	png, err := code.PNG(qr.WithForeground(foreground))
+	png, err := code.PNG(
+		qr.WithForeground(foreground),
+		qr.WithModuleShape(moduleShape),
+		qr.WithFinderShape(finderShape),
+	)
 	if err != nil {
 		return nil, err
 	}

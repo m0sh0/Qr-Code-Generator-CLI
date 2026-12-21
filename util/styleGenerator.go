@@ -4,9 +4,11 @@ import (
 	"fmt"
 	"image/color"
 	"strconv"
+
+	"github.com/piglig/go-qr/v2"
 )
 
-func ParseStyle(red, green, blue string) (color.RGBA, error) {
+func ParseColor(red, green, blue string) (color.RGBA, error) {
 	r, err := parseChanel("red", red)
 	if err != nil {
 		return color.RGBA{}, err
@@ -23,6 +25,30 @@ func ParseStyle(red, green, blue string) (color.RGBA, error) {
 	}
 
 	return color.RGBA{R: r, G: g, B: b, A: 255}, nil
+}
+
+func ParseModuleShape(moduleShape string) (qr.ModuleShape, error) {
+	switch moduleShape {
+	case "square":
+		return qr.ModuleSquare, nil
+	case "rounded":
+		return qr.ModuleRounded, nil
+	case "dot":
+		return qr.ModuleDot, nil
+	}
+	return 0, fmt.Errorf("%s is not a valid module shape", moduleShape)
+}
+
+func ParseFinderShape(finderShape string) (qr.FinderShape, error) {
+	switch finderShape {
+	case "square":
+		return qr.FinderSquare, nil
+	case "rounded":
+		return qr.FinderRounded, nil
+	case "circle":
+		return qr.FinderCircle, nil
+	}
+	return 0, fmt.Errorf("%s is not a valid finder shape", finderShape)
 }
 
 func parseChanel(name, value string) (uint8, error) {
