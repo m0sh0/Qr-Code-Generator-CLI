@@ -1,6 +1,8 @@
 package generator
 
 import (
+	"image/color"
+
 	"github.com/piglig/go-qr/v2"
 )
 
@@ -8,13 +10,13 @@ type QrLinkGenerator struct {
 	Url string
 }
 
-func (g *QrLinkGenerator) GenerateQrPng() ([]byte, error) {
-	qr, err := qr.Encode(g.Url)
+func (g *QrLinkGenerator) GenerateQrPng(foreground color.Color) ([]byte, error) {
+	code, err := qr.Encode(g.Url)
 	if err != nil {
 		return nil, err
 	}
 
-	png, err := qr.PNG()
+	png, err := code.PNG(qr.WithForeground(foreground))
 	if err != nil {
 		return nil, err
 	}
@@ -22,9 +24,9 @@ func (g *QrLinkGenerator) GenerateQrPng() ([]byte, error) {
 }
 
 func (g *QrLinkGenerator) GenerateQrUnicode() (*qr.Code, error) {
-	qr, err := qr.Encode(g.Url)
+	code, err := qr.Encode(g.Url)
 	if err != nil {
 		return nil, err
 	}
-	return qr, nil
+	return code, nil
 }

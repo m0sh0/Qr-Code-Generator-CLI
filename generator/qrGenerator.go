@@ -1,8 +1,12 @@
 package generator
 
-import "github.com/piglig/go-qr/v2"
+import (
+	"image/color"
+
+	"github.com/piglig/go-qr/v2"
+)
 
 type qrGenerator interface {
-	GenerateQrPng(url string) ([]byte, error)
-	GenerateQrUnicode(url string) (*qr.Code, error)
+	GenerateQrPng(foregound color.Color) ([]byte, error)
+	GenerateQrUnicode() (*qr.Code, error)
 }
