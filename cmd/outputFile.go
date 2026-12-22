@@ -6,7 +6,7 @@ import (
 	"os"
 )
 
-func outputFile(png []byte, options outputOptions) error {
+func outputFile(png []byte, options outputOptions) (err error) {
 	target := options.targetPath()
 
 	if options.force {

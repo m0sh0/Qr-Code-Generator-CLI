@@ -4,10 +4,7 @@ tidy:
 version:
 	go run . version
 
-test-cmd:
-	go test ./cmd
+test:
+	go test ./... -v
 
-test-util:
-	go test ./util
-
-PHONY: tidy version test-cmd test-util
+PHONY: tidy version test

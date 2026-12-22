@@ -10,7 +10,7 @@ import (
 
 func TestGenerateLinkRejectsRelativeURL(t *testing.T) {
 	oldOptions := qrLinkOptions
-	qrLinkOptions = outputOptions{fileName: filepath.Join(t.TempDir(), "qr.png")}
+	qrLinkOptions = validLinkOutputOptions(filepath.Join(t.TempDir(), "qr.png"))
 	t.Cleanup(func() { qrLinkOptions = oldOptions })
 
 	err := generateLinkQr(nil, []string{"/relative/path"})
@@ -22,7 +22,8 @@ func TestGenerateLinkRejectsRelativeURL(t *testing.T) {
 
 func TestGenerateLinkRejectsUnsupportedFormat(t *testing.T) {
 	oldOptions := qrLinkOptions
-	qrLinkOptions = outputOptions{format: "jpeg", fileName: filepath.Join(t.TempDir(), "qr.png")}
+	qrLinkOptions = validLinkOutputOptions(filepath.Join(t.TempDir(), "qr.png"))
+	qrLinkOptions.format = "jpeg"
 	t.Cleanup(func() { qrLinkOptions = oldOptions })
 
 	require.Error(t, generateLinkQr(nil, []string{"https://example.com"}))
@@ -31,7 +32,7 @@ func TestGenerateLinkRejectsUnsupportedFormat(t *testing.T) {
 func TestGenerateLinkWritesPNG(t *testing.T) {
 	oldOptions := qrLinkOptions
 	target := filepath.Join(t.TempDir(), "link.png")
-	qrLinkOptions = outputOptions{format: "png", fileName: target}
+	qrLinkOptions = validLinkOutputOptions(target)
 	t.Cleanup(func() { qrLinkOptions = oldOptions })
 
 	require.NoError(t, generateLinkQr(nil, []string{"https://example.com"}))
@@ -44,7 +45,7 @@ func TestGenerateLinkWritesPNG(t *testing.T) {
 
 func TestGenerateWifiRejectsInvalidAuth(t *testing.T) {
 	oldOptions := qrWifiOptions
-	qrWifiOptions = outputOptions{fileName: filepath.Join(t.TempDir(), "wifi.png")}
+	qrWifiOptions = validWifiOutputOptions(filepath.Join(t.TempDir(), "wifi.png"))
 	t.Cleanup(func() { qrWifiOptions = oldOptions })
 
 	require.Error(t, generateWifiQr(nil, []string{"network", "password", "invalid"}))
@@ -52,7 +53,8 @@ func TestGenerateWifiRejectsInvalidAuth(t *testing.T) {
 
 func TestGenerateWifiRejectsUnsupportedFormat(t *testing.T) {
 	oldOptions := qrWifiOptions
-	qrWifiOptions = outputOptions{format: "jpeg", fileName: filepath.Join(t.TempDir(), "wifi.png")}
+	qrWifiOptions = validWifiOutputOptions(filepath.Join(t.TempDir(), "wifi.png"))
+	qrWifiOptions.format = "jpeg"
 	t.Cleanup(func() { qrWifiOptions = oldOptions })
 
 	require.Error(t, generateWifiQr(nil, []string{"network", "password", "wpa"}))
@@ -61,7 +63,7 @@ func TestGenerateWifiRejectsUnsupportedFormat(t *testing.T) {
 func TestGenerateWifiWritesPNG(t *testing.T) {
 	oldOptions := qrWifiOptions
 	target := filepath.Join(t.TempDir(), "wifi.png")
-	qrWifiOptions = outputOptions{format: "png", fileName: target}
+	qrWifiOptions = validWifiOutputOptions(target)
 	t.Cleanup(func() { qrWifiOptions = oldOptions })
 
 	require.NoError(t, generateWifiQr(nil, []string{"network", "password", "wpa"}))
@@ -70,4 +72,20 @@ func TestGenerateWifiWritesPNG(t *testing.T) {
 	require.NoError(t, err)
 	require.GreaterOrEqual(t, len(data), 8)
 	require.Equal(t, "\x89PNG\r\n\x1a\n", string(data[:8]))
+}
+
+func validLinkOutputOptions(fileName string) outputOptions {
+	return outputOptions{
+		format:      "png",
+		fileName:    fileName,
+		red:         "0",
+		green:       "0",
+		blue:        "0",
+		moduleShape: "square",
+		finderShape: "square",
+	}
+}
+
+func validWifiOutputOptions(fileName string) outputOptions {
+	return validLinkOutputOptions(fileName)
 }
