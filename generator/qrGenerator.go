@@ -7,6 +7,12 @@ import (
 )
 
 type qrGenerator interface {
-	GenerateQrPng(foreground color.Color, moduleShape qr.ModuleShape, finderShape qr.FinderShape) ([]byte, error)
+	GenerateQrPng(
+		foreground color.Color,
+		finderRingColor color.Color,
+		finderCenterColor color.Color,
+		moduleShape qr.ModuleShape,
+		finderShape qr.FinderShape,
+	) ([]byte, error)
 	GenerateQrUnicode() (*qr.Code, error)
 }

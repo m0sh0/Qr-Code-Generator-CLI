@@ -51,6 +51,16 @@ func generateLinkQr(cmd *cobra.Command, args []string) error {
 		return fmt.Errorf("invalid style: %w", err)
 	}
 
+	ringColor, err := util.ParseColorHex(qrLinkOptions.finderRingColor)
+	if err != nil {
+		return fmt.Errorf("invalid hex ringColor hex: %w", err)
+	}
+
+	centerColor, err := util.ParseColorHex(qrLinkOptions.finderCenterColor)
+	if err != nil {
+		return fmt.Errorf("invalid hex centerColor hex: %w", err)
+	}
+
 	moduleShape, err := util.ParseModuleShape(qrLinkOptions.moduleShape)
 	if err != nil {
 		return fmt.Errorf("invalid module shape: %w", err)
@@ -61,7 +71,14 @@ func generateLinkQr(cmd *cobra.Command, args []string) error {
 		return fmt.Errorf("invalid finder shape: %w", err)
 	}
 
-	png, err := generator.GenerateQrPng(foreground, moduleShape, finderShape)
+	png, err := generator.GenerateQrPng(
+		foreground,
+		ringColor,
+		centerColor,
+		moduleShape,
+		finderShape,
+	)
+
 	if err != nil {
 		return fmt.Errorf(util.FailedToGenerateQr+": %w", err)
 	}

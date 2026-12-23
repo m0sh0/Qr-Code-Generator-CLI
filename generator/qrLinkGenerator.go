@@ -12,6 +12,8 @@ type QrLinkGenerator struct {
 
 func (g *QrLinkGenerator) GenerateQrPng(
 	foreground color.Color,
+	finderRingColor color.Color,
+	finderCenterColor color.Color,
 	moduleShape qr.ModuleShape,
 	finderShape qr.FinderShape) ([]byte, error) {
 	code, err := qr.Encode(g.Url)
@@ -23,6 +25,7 @@ func (g *QrLinkGenerator) GenerateQrPng(
 		qr.WithForeground(foreground),
 		qr.WithModuleShape(moduleShape),
 		qr.WithFinderShape(finderShape),
+		qr.WithFinderColor(finderRingColor, finderCenterColor),
 	)
 	if err != nil {
 		return nil, err

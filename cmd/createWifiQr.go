@@ -54,6 +54,16 @@ func generateWifiQr(cmd *cobra.Command, args []string) error {
 		return fmt.Errorf("invalid style: %w", err)
 	}
 
+	ringColor, err := util.ParseColorHex(qrWifiOptions.finderRingColor)
+	if err != nil {
+		return fmt.Errorf("invalid hex ringColor hex: %w", err)
+	}
+
+	centerColor, err := util.ParseColorHex(qrWifiOptions.finderCenterColor)
+	if err != nil {
+		return fmt.Errorf("invalid hex centerColor hex: %w", err)
+	}
+
 	moduleShape, err := util.ParseModuleShape(qrWifiOptions.moduleShape)
 	if err != nil {
 		return fmt.Errorf("invalid module shape: %w", err)
@@ -64,10 +74,13 @@ func generateWifiQr(cmd *cobra.Command, args []string) error {
 		return fmt.Errorf("invalid finder shape: %w", err)
 	}
 
-	png, err := generator.GenerateQrPng(foreground, moduleShape, finderShape)
-	if err != nil {
-		return fmt.Errorf(util.FailedToGenerateQr+": %w", err)
-	}
+	png, err := generator.GenerateQrPng(
+		foreground,
+		ringColor,
+		centerColor,
+		moduleShape,
+		finderShape,
+	)
 
 	return outputFile(png, qrWifiOptions)
 }

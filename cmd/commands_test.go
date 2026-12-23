@@ -76,11 +76,13 @@ func TestGenerateWifiWritesPNG(t *testing.T) {
 
 func validLinkOutputOptions(fileName string) outputOptions {
 	return outputOptions{
-		format:          "png",
-		fileName:        fileName,
-		foregroundColor: "#000000",
-		moduleShape:     "square",
-		finderShape:     "square",
+		format:            "png",
+		fileName:          fileName,
+		foregroundColor:   "#000000",
+		finderRingColor:   "#ff0000",
+		finderCenterColor: "#00ff00",
+		moduleShape:       "square",
+		finderShape:       "square",
 	}
 }
 
