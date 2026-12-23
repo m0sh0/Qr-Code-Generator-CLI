@@ -1,30 +1,49 @@
 package util
 
 import (
+	"encoding/hex"
 	"fmt"
 	"image/color"
-	"strconv"
+	"strings"
 
 	"github.com/piglig/go-qr/v2"
 )
 
-func ParseColor(red, green, blue string) (color.RGBA, error) {
-	r, err := parseChanel("red", red)
-	if err != nil {
-		return color.RGBA{}, err
+// func ParseColorRGB(red, green, blue string) (color.RGBA, error) {
+// 	r, err := parseChanel("red", red)
+// 	if err != nil {
+// 		return color.RGBA{}, err
+// 	}
+
+// 	g, err := parseChanel("green", green)
+// 	if err != nil {
+// 		return color.RGBA{}, err
+// 	}
+
+// 	b, err := parseChanel("blue", blue)
+// 	if err != nil {
+// 		return color.RGBA{}, err
+// 	}
+
+// 	return color.RGBA{R: r, G: g, B: b, A: 255}, nil
+// }
+
+func ParseColorHex(hexCode string) (color.RGBA, error) {
+	if hexCode == "" {
+		return color.RGBA{}, fmt.Errorf("please provide a valid hex code")
 	}
 
-	g, err := parseChanel("green", green)
-	if err != nil {
-		return color.RGBA{}, err
+	value := strings.TrimPrefix(hexCode, "#")
+	if len(value) != 6 {
+		return color.RGBA{}, fmt.Errorf("hex color must be in #RRGGBB format")
 	}
 
-	b, err := parseChanel("blue", blue)
+	rgb, err := hex.DecodeString(value)
 	if err != nil {
-		return color.RGBA{}, err
+		return color.RGBA{}, fmt.Errorf("invalid hex color: %w", err)
 	}
 
-	return color.RGBA{R: r, G: g, B: b, A: 255}, nil
+	return color.RGBA{R: rgb[0], G: rgb[1], B: rgb[2], A: 255}, nil
 }
 
 func ParseModuleShape(moduleShape string) (qr.ModuleShape, error) {
@@ -51,14 +70,14 @@ func ParseFinderShape(finderShape string) (qr.FinderShape, error) {
 	return 0, fmt.Errorf("%s is not a valid finder shape", finderShape)
 }
 
-func parseChanel(name, value string) (uint8, error) {
-	n, err := strconv.Atoi(value)
-	if err != nil {
-		return 0, fmt.Errorf("%s must be an integer: %w", name, err)
-	}
+// func parseChanel(name, value string) (uint8, error) {
+// 	n, err := strconv.Atoi(value)
+// 	if err != nil {
+// 		return 0, fmt.Errorf("%s must be an integer: %w", name, err)
+// 	}
 
-	if n < 0 || n > 255 {
-		return 0, fmt.Errorf("%s must be between 0 and 255", name)
-	}
-	return uint8(n), nil
-}
+// 	if n < 0 || n > 255 {
+// 		return 0, fmt.Errorf("%s must be between 0 and 255", name)
+// 	}
+// 	return uint8(n), nil
+// }

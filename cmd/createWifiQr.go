@@ -49,11 +49,7 @@ func generateWifiQr(cmd *cobra.Command, args []string) error {
 		return nil
 	}
 
-	foreground, err := util.ParseColor(
-		qrWifiOptions.red,
-		qrWifiOptions.green,
-		qrWifiOptions.blue,
-	)
+	foreground, err := util.ParseColorHex(qrWifiOptions.foregroundColor)
 	if err != nil {
 		return fmt.Errorf("invalid style: %w", err)
 	}

@@ -46,11 +46,7 @@ func generateLinkQr(cmd *cobra.Command, args []string) error {
 		fmt.Println(unicode)
 		return nil
 	}
-	foreground, err := util.ParseColor(
-		qrLinkOptions.red,
-		qrLinkOptions.green,
-		qrLinkOptions.blue,
-	)
+	foreground, err := util.ParseColorHex(qrLinkOptions.foregroundColor)
 	if err != nil {
 		return fmt.Errorf("invalid style: %w", err)
 	}

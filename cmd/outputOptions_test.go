@@ -42,30 +42,27 @@ func TestOutputOptionsAddFlags(t *testing.T) {
 	require.Equal(t, "qr.png", opts.fileName)
 	require.Empty(t, opts.outputDir)
 	require.False(t, opts.force)
-	require.Equal(t, "0", opts.red)
-	require.Equal(t, "0", opts.green)
-	require.Equal(t, "0", opts.blue)
+	require.Equal(t, "#000000", opts.foregroundColor)
 	require.Equal(t, "square", opts.moduleShape)
 	require.Equal(t, "square", opts.finderShape)
 
 	for name, value := range map[string]string{
-		"format":     "unicode",
-		"file-name":  "custom.png",
-		"output-dir": "out",
-		"force":      "true",
+		"format":           "unicode",
+		"file-name":        "custom.png",
+		"output-dir":       "out",
+		"force":            "true",
+		"foreground-color": "#123456",
 	} {
 		require.NoError(t, cmd.Flags().Set(name, value), "setting --%s", name)
 	}
 
 	require.Equal(t, outputOptions{
-		format:      "unicode",
-		fileName:    "custom.png",
-		outputDir:   "out",
-		force:       true,
-		red:         "0",
-		green:       "0",
-		blue:        "0",
-		moduleShape: "square",
-		finderShape: "square",
+		format:          "unicode",
+		fileName:        "custom.png",
+		outputDir:       "out",
+		force:           true,
+		foregroundColor: "#123456",
+		moduleShape:     "square",
+		finderShape:     "square",
 	}, opts)
 }
